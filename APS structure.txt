@@ -1,0 +1,273 @@
+APSystem Structure
+
+assets
+    image.png
+barangay
+    layout
+        sidebar.php
+        topbar.php
+    add_household_barangay.php
+    barangay_household_table.php
+    barangay_households.php
+    edit_household_barangay.php
+    print_households_barangay.php
+    view_household.php
+
+config
+    db.php (cleaned)
+
+css
+    bootstrap-icons-1.11.0
+    bootstrap.min.css
+    style.css
+
+includes
+    sidebar.php            (cleaned)
+    topbar.php             (cleaned)
+
+add_household.php          (cleaned)
+auth.php                   (cleaned)
+dashboard.php              (cleaned)
+delete_household.php
+edit_household.php
+household_table.php         (cleaned)
+households.php              (cleaned)
+login.php                   (cleaned)
+logout.php                  (cleaned)
+print_households_mswdo.php
+view_household.php          (clened)
+
+-----------------------------------------------------------------------
+
+
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Mar 08, 2026 at 12:19 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `apsystem_db`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `barangays`
+--
+
+CREATE TABLE `barangays` (
+  `id` int(11) NOT NULL,
+  `barangay_name` varchar(100) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `barangays`
+--
+
+INSERT INTO `barangays` (`id`, `barangay_name`, `created_at`) VALUES
+(1, 'Banucal', '2026-02-24 18:48:55'),
+(2, 'Bequi-Walin', '2026-02-24 18:48:55'),
+(3, 'Bugui', '2026-02-24 18:48:55'),
+(4, 'Calungbuyan', '2026-02-24 18:48:55'),
+(5, 'Carcarabasa', '2026-02-24 18:48:55'),
+(6, 'Labut', '2026-02-24 18:48:55'),
+(7, 'Poblacion Norte (Namatting)', '2026-02-24 18:48:55'),
+(8, 'Poblacion Sur (Demang)', '2026-02-24 18:48:55'),
+(9, 'San Vicente (Kamatliwan)', '2026-02-24 18:48:55'),
+(10, 'Suysuyan', '2026-02-24 18:48:55'),
+(11, 'Tay-ac', '2026-02-24 18:48:55');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `households`
+--
+
+CREATE TABLE `households` (
+  `id` int(11) NOT NULL,
+  `household_head` varchar(100) NOT NULL,
+  `family_size` int(11) NOT NULL CHECK (`family_size` > 0),
+  `income` decimal(10,2) NOT NULL CHECK (`income` >= 0),
+  `score` int(11) NOT NULL DEFAULT 0,
+  `priority` enum('Low','Medium','High') NOT NULL DEFAULT 'Low',
+  `disaster_impact` int(1) NOT NULL DEFAULT 0,
+  `income_source` enum('Stable','Unstable','None') NOT NULL DEFAULT 'Stable',
+  `assistance_history` int(1) NOT NULL DEFAULT 0,
+  `barangay_id` int(11) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `households`
+--
+
+INSERT INTO `households` (`id`, `household_head`, `family_size`, `income`, `score`, `priority`, `disaster_impact`, `income_source`, `assistance_history`, `barangay_id`, `created_at`, `updated_at`) VALUES
+(23, 'John Doe', 7, 100000.00, 34, 'Low', 1, 'Stable', 0, 11, '2026-03-06 17:20:52', '2026-03-08 09:39:15'),
+(24, 'Jessie De Guzman', 6, 15000.00, 27, 'Low', 1, 'Stable', 1, 5, '2026-03-06 17:21:54', '2026-03-08 09:39:15'),
+(27, 'Bry Acosta', 5, 10000.00, 0, 'Medium', 0, 'None', 0, 4, '2026-03-06 21:46:34', '2026-03-08 09:39:15'),
+(29, 'Bryan Kenneth Sabuquel', 5, 20000.00, 27, 'Low', 1, 'Stable', 1, 4, '2026-03-07 16:24:44', '2026-03-08 09:39:15');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `household_members`
+--
+
+CREATE TABLE `household_members` (
+  `id` int(11) NOT NULL,
+  `household_id` int(11) NOT NULL,
+  `full_name` varchar(255) NOT NULL,
+  `age` int(11) UNSIGNED NOT NULL,
+  `sex` enum('Male','Female') NOT NULL,
+  `occupation` varchar(255) DEFAULT NULL,
+  `income` decimal(12,2) DEFAULT 0.00,
+  `pwd` tinyint(1) DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `household_members`
+--
+
+INSERT INTO `household_members` (`id`, `household_id`, `full_name`, `age`, `sex`, `occupation`, `income`, `pwd`, `created_at`, `updated_at`) VALUES
+(2, 27, 'kile Acosta', 20, 'Male', 'Student', 5000.00, 0, '2026-03-07 14:51:44', '2026-03-07 14:51:44'),
+(3, 24, 'Jane De Guzman', 12, 'Female', 'Student', 0.00, 0, '2026-03-07 16:23:41', '2026-03-07 16:23:41');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` enum('MSWDO','Barangay') NOT NULL,
+  `barangay_id` int(11) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `username`, `password`, `role`, `barangay_id`, `created_at`, `updated_at`) VALUES
+(1, 'mswdo', '$2y$10$c7totMs2z.hF/F8Rgf.bEu8nhPqokTXXL97PeF5fCx.iKMdI.RVBa', 'MSWDO', NULL, '2026-03-08 09:39:15', '2026-03-08 09:39:15'),
+(2, 'banucal', '$2y$10$rNGhud7sMNuffMOJf95teeCQkjXgsR//OP6ftAf7tIjQevXl2M.8S', 'Barangay', 1, '2026-03-08 09:39:15', '2026-03-08 09:39:15'),
+(3, 'bequi_walin', '$2y$10$0/A92rxD3hUUr8m151Ud8.BuU4beZ2nCbXXRvEv5cGbXKLpc2umBe', 'Barangay', 2, '2026-03-08 09:39:15', '2026-03-08 09:39:15'),
+(4, 'bugui', '$2y$10$V1/OjSEHKJYnCjB45Rm15eQcYbb549tYlvav0HAu9VIWwL.NhyIBC', 'Barangay', 3, '2026-03-08 09:39:15', '2026-03-08 09:39:15'),
+(5, 'calungbuyan', '$2y$10$iXk0HRONWuAqWrdDt5xuWeyLgDB42BtK8gq3Npey0qi7pIdfmZvH6', 'Barangay', 4, '2026-03-08 09:39:15', '2026-03-08 09:39:15'),
+(6, 'carcarabasa', '$2y$10$yxiM4WxW2gSuQKOaCWXkeufpzOWM6QWm1LJcO.xW6xebsDB7On.uC', 'Barangay', 5, '2026-03-08 09:39:15', '2026-03-08 09:39:15'),
+(7, 'labut', '$2y$10$s7yJxUFwIEPy5pmx7RPCfuyNSbkAIR18oALa/1PFTPN5B20WKXLVe', 'Barangay', 6, '2026-03-08 09:39:15', '2026-03-08 09:39:15'),
+(8, 'poblacion_norte', '$2y$10$lMAJpmeSbwISSJYqLJFmKulbNmQkp1x7DArBDo3nB64V/hgaTiqt2', 'Barangay', 7, '2026-03-08 09:39:15', '2026-03-08 09:39:15'),
+(9, 'poblacion_sur', '$2y$10$x.e/VVCR2cotiDxRsFK2puaYIjAEiNImrDwPq/zBE8IdQ8kFHjsOC', 'Barangay', 8, '2026-03-08 09:39:15', '2026-03-08 09:39:15'),
+(10, 'san_vicente', '$2y$10$Z9s2b8VbCWpZs3D8LNxRUOGnCLfKkv2yqLoRXVg.zVXzhY0S1AgO.', 'Barangay', 9, '2026-03-08 09:39:15', '2026-03-08 09:39:15'),
+(11, 'suysuyan', '$2y$10$EZex6/RwlR1Mq4dWL8QaGOXPoGMLnxRXFAweSg6abTXwvtmAaayyS', 'Barangay', 10, '2026-03-08 09:39:15', '2026-03-08 09:39:15'),
+(12, 'tay_ac', '$2y$10$TYcxsSvevYfQFGxcm3hSTO7XpioQTVBcpy6xsMPbFmKSIiReAt3t2', 'Barangay', 11, '2026-03-08 09:39:15', '2026-03-08 09:39:15');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `barangays`
+--
+ALTER TABLE `barangays`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `barangay_name` (`barangay_name`);
+
+--
+-- Indexes for table `households`
+--
+ALTER TABLE `households`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `barangay_id` (`barangay_id`);
+
+--
+-- Indexes for table `household_members`
+--
+ALTER TABLE `household_members`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_household_id` (`household_id`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`),
+  ADD KEY `barangay_id` (`barangay_id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `barangays`
+--
+ALTER TABLE `barangays`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+--
+-- AUTO_INCREMENT for table `households`
+--
+ALTER TABLE `households`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+
+--
+-- AUTO_INCREMENT for table `household_members`
+--
+ALTER TABLE `household_members`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `households`
+--
+ALTER TABLE `households`
+  ADD CONSTRAINT `households_ibfk_1` FOREIGN KEY (`barangay_id`) REFERENCES `barangays` (`id`) ON UPDATE CASCADE;
+
+--
+-- Constraints for table `household_members`
+--
+ALTER TABLE `household_members`
+  ADD CONSTRAINT `fk_household_members` FOREIGN KEY (`household_id`) REFERENCES `households` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Constraints for table `users`
+--
+ALTER TABLE `users`
+  ADD CONSTRAINT `users_ibfk_1` FOREIGN KEY (`barangay_id`) REFERENCES `barangays` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
